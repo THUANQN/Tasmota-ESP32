@@ -91,8 +91,9 @@ Examples :
 // ============== CONFIG CHO ESP32-C3 SUPERMINI VỚI LD2410 ==============
 
 // Bật driver cho cảm biến LD2410
+#ifndef USE_LD2410
 #define USE_LD2410
-
+#endif
 // Cấu hình cho ESP32-C3 SuperMini
 #ifdef ESP32
   // Đặt tên thiết bị
@@ -107,11 +108,11 @@ Examples :
   // GPIO2 - LD2410 OUT (tín hiệu presence)
   // GPIO3 - LD2410 TX (kết nối với LD2410 TX -> ESP32 RX)
   // GPIO4 - LD2410 RX (kết nối với LD2410 RX -> ESP32 TX)
-  #undef USER_TEMPLATE
-  #define USER_TEMPLATE "{\"NAME\":\"ESP32C3-LD2410\",\"GPIO\":[1,1,5504,5536,5568,1,1,1,544,1,1,1,1,1,1,1,1,1,1,1,1,1],\"FLAG\":0,\"BASE\":1}"
+  // #undef USER_TEMPLATE
+  // #define USER_TEMPLATE "{\"NAME\":\"ESP32C3-LD2410\",\"GPIO\":[1,1,5504,5536,5568,1,1,1,544,1,1,1,1,1,1,1,1,1,1,1,1,1],\"FLAG\":0,\"BASE\":1}"
 
-  #undef MODULE
-  #define MODULE USER_MODULE
+  // #undef MODULE
+  // #define MODULE USER_MODULE
 
   // Tắt một số tính năng không cần để tiết kiệm bộ nhớ
   #undef USE_ARDUINO_OTA
